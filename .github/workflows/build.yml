@@ -14,7 +14,7 @@ jobs:
         run: |
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            build-essential fakeroot git perl rsync file unzip zip curl xz-utils ca-certificates libtinfo5
+            build-essential clang fakeroot git perl rsync file unzip zip curl xz-utils ca-certificates libtinfo5
 
       - name: Checkout repository
         uses: actions/checkout@v4
