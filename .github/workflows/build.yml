@@ -30,10 +30,10 @@ jobs:
       - name: Download iOS 10.3 SDK (32-bit armv7 support)
         run: |
           mkdir -p /opt/theos/sdks
-          curl -fsSL https://github.com/theos/sdks/archive/refs/heads/master.zip -o /tmp/sdks.zip
-          unzip -q /tmp/sdks.zip "sdks-master/iPhoneOS10.3.sdk/*" -d /tmp/
-          mv /tmp/sdks-master/iPhoneOS10.3.sdk /opt/theos/sdks/
-          rm -rf /tmp/sdks.zip /tmp/sdks-master
+          curl -fsSL https://github.com/xybp888/iOS-SDKs/archive/refs/heads/master.zip -o /tmp/sdks.zip
+          unzip -q /tmp/sdks.zip "iOS-SDKs-master/iPhoneOS10.3.sdk/*" -d /tmp/
+          mv /tmp/iOS-SDKs-master/iPhoneOS10.3.sdk /opt/theos/sdks/
+          rm -rf /tmp/sdks.zip /tmp/iOS-SDKs-master
 
       - name: Build .deb and .ipa
         env:
