@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -15,19 +15,21 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential fakeroot git perl unzip zip curl xz-utils libtinfo5
+          sudo apt-get install -y --no-install-recommends \
+            build-essential fakeroot git perl unzip zip curl xz-utils ca-certificates
 
       - name: Install Theos & Linux iOS Toolchain
         run: |
-          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
-          mkdir -p "$HOME/theos/toolchain/linux/iphone"
-          curl -sL https://github.com/sbingner/llvm-project/releases/download/v10.0.0-1/linux-ios-arm64e-clang-toolchain.tar.lzma \
-            | tar --lzma -xf - -C "$HOME/theos/toolchain/linux/iphone" --strip-components=1
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$HOME/theos"
+          mkdir -p "$HOME/theos/toolchain"
+          curl -fsSL "https://kabiroberai.com/toolchain/download.php?toolchain=ios-linux" -o /tmp/toolchain.tar.gz
+          tar -xzf /tmp/toolchain.tar.gz -C "$HOME/theos/toolchain"
+          rm -f /tmp/toolchain.tar.gz
 
       - name: Download iOS 10.3 SDK (32-bit armv7 support)
         run: |
           mkdir -p "$HOME/theos/sdks"
-          curl -sL https://github.com/theos/sdks/archive/refs/heads/master.zip -o /tmp/sdks.zip
+          curl -fsSL https://github.com/theos/sdks/archive/refs/heads/master.zip -o /tmp/sdks.zip
           unzip -q /tmp/sdks.zip "sdks-master/iPhoneOS10.3.sdk/*" -d /tmp/
           mv /tmp/sdks-master/iPhoneOS10.3.sdk "$HOME/theos/sdks/"
           rm -rf /tmp/sdks.zip /tmp/sdks-master
