@@ -1,0 +1,9 @@
+Package: com.samcheng.photoclockframe
+Name: PhotoClockFrame
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Digital photo frame & clock for iPad 4 (iOS 10.3.3) with album picker, transitions, and customizable clock overlay.
+Maintainer: samcheng
+Author: samcheng
+Section: Utilities
+Depends: firmware (>= 10.0)

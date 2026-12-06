@@ -1,0 +1,7 @@
+.theos/
+packages/
+build_ipa/
+*.deb
+*.ipa
+.DS_Store
+Thumbs.db
