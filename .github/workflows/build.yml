@@ -16,7 +16,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            build-essential fakeroot git perl unzip zip curl xz-utils ca-certificates
+            build-essential fakeroot git perl unzip zip curl xz-utils ca-certificates libtinfo6
+          sudo ln -sf /usr/lib/x86_64-linux-gnu/libtinfo.so.6 /usr/lib/x86_64-linux-gnu/libtinfo.so.5
 
       - name: Install Theos & Linux iOS Toolchain
         run: |
