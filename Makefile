@@ -16,7 +16,9 @@ PhotoClockFrame_FILES = \
 	Sources/SettingsViewController.m
 
 PhotoClockFrame_FRAMEWORKS = UIKit Foundation CoreGraphics QuartzCore Photos
-PhotoClockFrame_CFLAGS = -fobjc-arc -fno-modules -Wall -Wextra -Wno-unused-parameter
+PhotoClockFrame_USE_MODULES = 0
+PhotoClockFrame_CFLAGS = -fobjc-arc -fno-modules -Wno-error=deprecated-module-dot-map -Wall -Wextra -Wno-unused-parameter
+PhotoClockFrame_OBJCFLAGS = -fobjc-arc -fno-modules -Wno-error=deprecated-module-dot-map -Wall -Wextra -Wno-unused-parameter
 PhotoClockFrame_CODESIGN_FLAGS = -Sentitlements.plist
 
 include $(THEOS_MAKE_PATH)/application.mk
