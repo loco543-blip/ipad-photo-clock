@@ -8,36 +8,36 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    container: ubuntu:22.04
     steps:
+      - name: Install dependencies
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential fakeroot git perl unzip zip curl xz-utils ca-certificates libtinfo5
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            build-essential fakeroot git perl unzip zip curl xz-utils ca-certificates libtinfo6
-          sudo ln -sf /usr/lib/x86_64-linux-gnu/libtinfo.so.6 /usr/lib/x86_64-linux-gnu/libtinfo.so.5
-
       - name: Install Theos & Linux iOS Toolchain
         run: |
-          git clone --recursive --depth 1 https://github.com/theos/theos.git "$HOME/theos"
-          mkdir -p "$HOME/theos/toolchain"
+          git clone --recursive --depth 1 https://github.com/theos/theos.git /opt/theos
+          mkdir -p /opt/theos/toolchain
           curl -fsSL "https://kabiroberai.com/toolchain/download.php?toolchain=ios-linux" -o /tmp/toolchain.tar.gz
-          tar -xzf /tmp/toolchain.tar.gz -C "$HOME/theos/toolchain"
+          tar -xzf /tmp/toolchain.tar.gz -C /opt/theos/toolchain
           rm -f /tmp/toolchain.tar.gz
 
       - name: Download iOS 10.3 SDK (32-bit armv7 support)
         run: |
-          mkdir -p "$HOME/theos/sdks"
+          mkdir -p /opt/theos/sdks
           curl -fsSL https://github.com/theos/sdks/archive/refs/heads/master.zip -o /tmp/sdks.zip
           unzip -q /tmp/sdks.zip "sdks-master/iPhoneOS10.3.sdk/*" -d /tmp/
-          mv /tmp/sdks-master/iPhoneOS10.3.sdk "$HOME/theos/sdks/"
+          mv /tmp/sdks-master/iPhoneOS10.3.sdk /opt/theos/sdks/
           rm -rf /tmp/sdks.zip /tmp/sdks-master
 
       - name: Build .deb and .ipa
         env:
-          THEOS: /home/runner/theos
+          THEOS: /opt/theos
         run: |
           chmod +x layout/DEBIAN/postinst layout/DEBIAN/postrm
           make clean
